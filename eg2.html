@@ -1,0 +1,48 @@
+<!DOCTYPE HTML>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<style>
+.cool
+{
+color:pink;
+}
+</style>
+<script>
+function doSomething()
+{
+$(".cool").css("font-size","24pt");
+$("span").css("border","2px solid red");
+$("#xyz").css("background","magenta");
+}
+
+$(doSomething);
+
+$(()=>{
+$(".great").css("font-size","36pt");
+$("div").css("border","2px solid green");
+$("#abc").css("background","orange");
+
+});
+</script>
+</head>
+
+<body>
+<span class='cool'>This </span><br>
+<span>is </span><br>
+<span id='xyz'>example</span><br>
+<span class='cool'>two of jquery</span><br>
+
+<br><br>
+
+<div>This </div>
+<div class='great'>is </div>
+<div id="abc">another</div>
+<div class='great'>section of the example</div>
+<script>
+alert('this is an alert in the body section');
+</script>
+</body>
+</html>
