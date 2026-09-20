@@ -1,0 +1,73 @@
+<!DOCTYPE HTML>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<style>
+.cool
+{
+color:pink;
+}
+.hot
+{
+color:red;
+}
+.supercool
+{
+font-size:40pt;
+}
+.supersmallcool
+{
+font-size:12pt;
+}
+</style>
+<script>
+$(()=>{
+$("#somesection > div").addClass("cool");
+$("#somesection div:not('.cool')").addClass("hot");
+$("#somesection div.cool").addClass("supercool");
+$("#somesection div.hot").addClass("supersmallcool");
+
+$("input[tmtm]").css("color","blue");
+$("input[tmtm=good]").css("font-size","24pt");
+
+$("li:eq(1)").css("color","yellow");
+
+});
+</script>
+</head>
+<body>
+
+<div id='somesection'>
+<div>
+What is this
+<div>
+This is that
+</div>
+</div>
+<div>
+What to do?
+<div>
+No need to do anything
+</div>
+</div>
+</div>
+
+<input type='text'>
+<input type='text' tmtm='ok'>
+<input type='text'>
+<input type='text' tmtm='good'>
+
+<br>
+<br>
+
+<ul>
+<li>Amsterdam</li>
+<li>St. Petersburg</li>
+<li>Ahmedabad</li>
+<li>United stated of america</li>
+<li>United Kingdom</li>
+</ul>
+</body>
+</html>
