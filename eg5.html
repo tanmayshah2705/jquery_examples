@@ -1,0 +1,41 @@
+<!DOCTYPE HTML>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<script>
+$(()=>{
+
+$("#mainContainer").click(function(event){
+if($(event.target).is("#mainContainer"))
+alert('main container clicked');
+if($(event.target).is("#childContainer"))
+alert('child container clicked');
+if($(event.target).is("#button6"))
+alert('button clicked');
+});
+
+$("#button7").click(function(){alert("button 7 clicked");});
+$("#button6").click(function(){
+$("#button7").trigger('click');
+});
+
+});
+</script>
+</head>
+<body>
+
+<div id='mainContainer'>
+Some matter in main container
+<div id='childContainer'>
+Some matter in child container
+<span id='lmn'>
+<button id='button6'>(6) click me</button>
+<button id='button7'> (7) click me</button>
+</span>
+</div>
+</div>
+
+</body>
+</html>
