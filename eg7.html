@@ -1,0 +1,47 @@
+<!DOCTYPE HTML>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<script>
+var divState=1 ;
+$(()=>{
+$("#btn1").click(function(){
+/*if(divState)
+{ 
+//$("#div1").hide('slow');
+//$("#div1").fadeOut('fast');
+$("#div1").slideUp(5000);
+}
+else
+{
+//$("#div1").show('fast');
+//$("#div1").fadeIn('fast');
+$("#div1").slideDown('slow');
+}
+divState=!divState;
+*/
+//$("#div1").fadeToggle(5000);
+$("#div1").toggle('show');
+
+});
+});
+</script>
+</head>
+<body>
+<button type='button' id='btn1'>click me</button>
+<div id='div1'>
+This is a division example for modal<br>
+This is a division example for modal<br>
+This is a division example for modal<br>
+This is a division example for modal<br>
+This is a division example for modal<br>
+This is a division example for modal<br>
+This is a division example for modal<br>
+This is a division example for modal<br>
+This is a division example for modal<br>
+This is a division example for modal<br>
+</div>
+</body>
+</html>

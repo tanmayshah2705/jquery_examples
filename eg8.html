@@ -1,0 +1,43 @@
+<!DOCTYPE HTML>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<script>
+$(()=>{
+$("#div1 p").eq(1).hide();
+$("#divReadMore").on('click',function(){
+$("#div1 p").eq(1).toggle(function(){
+if($("#divReadMore").html()=="Show more...")
+{
+$("#divReadMore").html("Show less");
+}else
+{
+$("#divReadMore").html("Show more...");
+}
+});
+
+});
+});
+</script>
+</head>
+<body>
+<div id='div1'>
+<p>
+This is a show more... example<br>
+This is a show more... example<br>
+This is a show more... example<br>
+</p>
+<p>
+This is second paragraph of show more... example <br>
+This is second paragraph of show more... example <br>
+This is second paragraph of show more... example <br>
+This is second paragraph of show more... example <br>
+This is second paragraph of show more... example <br>
+This is second paragraph of show more... example <br>
+</p>
+<a href="javascript:void(0)" id='divReadMore'>Show more...</a>
+</div>
+</body>
+</html>
