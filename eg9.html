@@ -1,0 +1,54 @@
+<!DOCTYPE HTML>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<script>
+//var x="0px"; var y="0px";
+
+$(()=>{
+$("#btn").click(function(){
+$("#div").animate({"margin-left":"0px"}).animate({"margin-top":"0px"}).queue(function(xx){
+console.log('great');
+xx();
+}).animate({"font-size":"24px"}).animate({"opacity":"toggle"});
+
+//$("#div").animate({"margin-top":"toggle","margin-left":"toggle","opacity":"toggle","font-size":"toggle"});
+/*$("#div").animate({"margin-top":y,"margin-left":x,"opacity":"toggle"},function(){
+if($("#div").css("margin-left") == "0px")
+{
+x="150px";
+y="100px";
+}
+else
+{
+x="0px";
+y="0px";
+}
+});
+*/
+});
+});
+</script>
+<style>
+.xyz
+{
+margin-top:100px;
+margin-left:150px;
+}
+</style>
+</head>
+<body>
+<button id='btn' type='button'>click me</button>
+<div id='div' class='xyz'>
+This is an example of animate<br>
+This is an example of animate<br>
+This is an example of animate<br>
+This is an example of animate<br>
+This is an example of animate<br>
+This is an example of animate<br>
+This is an example of animate<br>
+</div>
+</body>
+</html>

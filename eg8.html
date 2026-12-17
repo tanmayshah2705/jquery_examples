@@ -5,16 +5,19 @@
 <title>JQuery Examples</title>
 <script src='jquery/jquery.js'></script>
 <script>
+var x="24pt";
 $(()=>{
 $("#div1 p").eq(1).hide();
 $("#divReadMore").on('click',function(){
-$("#div1 p").eq(1).toggle(function(){
-if($("#divReadMore").html()=="Show more...")
+$("#div1 p").eq(1).animate({"height":"toggle","opacity":"toggle","font-size":x},1000,function(){
+if($("#div1 p").eq(1).is(":hidden"))
 {
-$("#divReadMore").html("Show less");
+$("#divReadMore").text("Read more...");
+	x="24pt";
 }else
 {
-$("#divReadMore").html("Show more...");
+$("#divReadMore").text("Read less");
+	x="12pt";
 }
 });
 
@@ -37,7 +40,7 @@ This is second paragraph of show more... example <br>
 This is second paragraph of show more... example <br>
 This is second paragraph of show more... example <br>
 </p>
-<a href="javascript:void(0)" id='divReadMore'>Show more...</a>
+<a href="javascript:void(0)" id='divReadMore'>Read more...</a>
 </div>
 </body>
 </html>
