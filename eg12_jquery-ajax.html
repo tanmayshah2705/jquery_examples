@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>AJAX-jquery example (GET with data)</title>
+<script src='jquery/jquery.js'></script>
+<script>
+
+function getDesignation()
+{
+let code = $("#code").val();
+let titlespan = $('#titleSpan');
+titlespan.text("");
+
+$.ajax({
+url:"servletTwo",
+method:"GET",
+data:{code:code},
+success:function(responseData){
+if(responseData=="INVALID")
+{
+alert('Invalid designation code');
+}
+else
+{
+var splits=responseData.split(",");
+titlespan.text(splits[1]);
+}
+
+},
+error:function(xhr,status,error){
+alert('some error , '+ status);
+}
+});
+}
+
+
+</script>
+</head>
+<body>
+<h1>GET type request with data</h1>
+Enter code : <input type='text' id='code'><br>
+Title : <span id='titleSpan'></span>
+<br>
+<button type='button' onclick='getDesignation()'>Search</button>
+<br>
+<br>
+<a href='/JRock/index.html'>Home</a>
+</body>
+</html>

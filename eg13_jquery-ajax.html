@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<script src='jquery/jquery.js'></script>
+<script>
+
+
+
+function submitForm()
+{
+var firstName=$("#firstName").val();
+var lastName=$("#lastName").val();
+var age=$("#age").val();
+var customer=
+{
+"firstName":firstName,
+"lastName":lastName,
+"age":age
+};
+var whatever=$("#whatever");
+whatever.html("");
+
+$.ajax({
+url:"servletThree",
+method:"POST",
+data:JSON.stringify(customer),
+contentType:"application/json",
+dataType:"json",
+success:function(responseData){ $("#whatever").html(responseData.firstName+"<br>"+responseData.lastName+"<br>"+responseData.age); },
+error:function(){}
+});
+}
+
+
+
+
+
+
+</script>
+</head>
+<body>
+<h1>POST type request with form </h1>
+First Name <input type='text' id='firstName'><br>
+Last Name <input type='text' id='lastName'><br>
+Age <input type='text' id='age'><br>
+<button type='button' onclick=submitForm()>Save</button>
+<br>
+<div id='whatever'></div>
+</body>
+</html>

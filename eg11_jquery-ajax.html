@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>AJAX-jquery example (GET w/o data)</title>
+<script src='jquery/jquery.js'></script>
+<script>
+
+$.fn.fillComboBox=function(object)
+{
+var list = object.dataSource;
+var txt=object.text;
+var val=object.value;
+if(object.firstValue!=null)
+{
+var obj = $("<option></option>");
+obj.text(object.firstValue.text);
+obj.val(object.firstValue.value);
+obj.appendTo(this);
+}
+for(var i=0;i< list.length;i++)
+{
+var obj = $("<option></option>");
+obj.text(list[i][txt]);
+obj.val(list[i][val]);
+obj.appendTo(this);
+}
+}
+
+
+
+
+
+
+$(()=>{
+$.ajax({
+url:"servletOne",
+method:"GET",
+success:function(responseData){
+//var designations = responseData;
+$('#designationCode').fillComboBox({
+"dataSource":responseData,//designations,
+"text":"title",
+"value":"code",
+"firstValue":{
+"text":"<select designation>",
+"value":"-1"
+}
+});	
+},
+error:function(){
+alert('some problem');
+}
+});
+
+});
+
+</script>
+</head>
+<body>
+Select designation :
+<select id='designationCode'>
+</select>
+</body>
+</html>
